@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ShopZone — HASSAK ZAKARIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0d0d0d;--bg2:#141414;--bg3:#1c1c1c;
+  --card:#181818;--border:#252525;
+  --accent:#ff6b35;--gold:#f0c040;--teal:#00c9a7;
+  --white:#f0f0eb;--gray:#666;--lgray:#aaa;
+  --fh:'Cormorant Garamond',serif;
+  --fb:'Outfit',sans-serif;
+  --r:14px;--tr:.28s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden}
+a{text-decoration:none;color:inherit}ul{list-style:none}img{display:block;max-width:100%}button{cursor:pointer;font-family:var(--fb)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+
+/* VIEW SYSTEM */
+.view{display:none}
+.view.active{display:block;animation:vIn .4s ease both}
+#view-login.active{display:flex}
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ HEADER ═══ */
+header{background:linear-gradient(160deg,#110800 0%,#0d0d0d 60%);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 140% at 50% -10%,rgba(255,107,53,.1) 0%,transparent 65%);pointer-events:none}
+.hi{position:relative;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 44px}
+.logo{display:flex;align-items:center;gap:11px;cursor:pointer}
+.lic{width:42px;height:42px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 4px 14px rgba(255,107,53,.4);transition:transform var(--tr),box-shadow var(--tr)}
+.logo:hover .lic{transform:rotate(-7deg) scale(1.1);box-shadow:0 6px 22px rgba(255,107,53,.6)}
+.lt{font-family:var(--fh);font-size:1.75rem;font-weight:700}.lt span{color:var(--accent)}
+.hc{flex:1;text-align:center}
+.hc h1{font-family:var(--fh);font-size:1.35rem;font-weight:600;color:var(--lgray);letter-spacing:2px}
+.hc h1 em{color:var(--accent);font-style:normal}
+.hr{display:flex;align-items:center;gap:10px}
+.cart-hbtn{display:flex;align-items:center;gap:8px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.25);color:var(--white);padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:600;transition:all var(--tr)}
+.cart-hbtn:hover{background:var(--accent);border-color:var(--accent);box-shadow:0 4px 14px rgba(255,107,53,.4)}
+.badge{background:var(--gold);color:#000;border-radius:999px;font-size:.7rem;font-weight:700;padding:2px 8px;min-width:20px;text-align:center}
+.badge.bump{animation:bpop .35s ease}
+@keyframes bpop{0%{transform:scale(1)}50%{transform:scale(1.8)}100%{transform:scale(1)}}
+
+/* ═══ NAV ═══ */
+nav{background:rgba(20,20,20,.95);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;backdrop-filter:blur(14px)}
+nav ul{display:flex;align-items:center;justify-content:center;max-width:1440px;margin:0 auto;padding:0 40px}
+nav li a{display:flex;align-items:center;gap:7px;padding:14px 20px;font-size:.88rem;font-weight:500;color:var(--gray);border-bottom:2px solid transparent;transition:color var(--tr),border-color var(--tr);cursor:pointer}
+nav li a:hover{color:var(--white)}
+nav li a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.n-out{margin-left:auto;color:#e94560!important}
+
+/* ═══ LOGIN ═══ */
+#view-login{min-height:100vh;align-items:center;justify-content:center;background:var(--bg);position:relative;overflow:hidden}
+.rings{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,107,53,.07);top:50%;left:50%}
+.ring:nth-child(1){width:360px;height:360px;transform:translate(-50%,-50%);animation:rp 5s ease-in-out infinite}
+.ring:nth-child(2){width:600px;height:600px;transform:translate(-50%,-50%);animation:rp 5s ease-in-out -.2s infinite}
+.ring:nth-child(3){width:860px;height:860px;transform:translate(-50%,-50%);animation:rp 5s ease-in-out -.4s infinite}
+@keyframes rp{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:.1;transform:translate(-50%,-50%) scale(1.04)}}
+.glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.13) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none}
+
+.lcard{position:relative;background:rgba(24,24,24,.92);border:1px solid rgba(255,107,53,.18);border-radius:22px;padding:48px 44px;width:100%;max-width:420px;box-shadow:0 28px 70px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.02);backdrop-filter:blur(20px);animation:lup .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes lup{from{opacity:0;transform:translateY(44px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+.lcard.shake{animation:shk .4s ease both}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-11px)}40%{transform:translateX(11px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.l-top{display:flex;justify-content:center;margin-bottom:26px}
+.l-ico{width:54px;height:54px;background:var(--accent);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 8px 22px rgba(255,107,53,.5)}
+.lcard h2{font-family:var(--fh);font-size:1.9rem;font-weight:700;text-align:center;margin-bottom:5px}
+.lcard .sub{font-size:.86rem;color:var(--gray);text-align:center;margin-bottom:30px}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:.76rem;font-weight:600;color:var(--lgray);text-transform:uppercase;letter-spacing:.9px;margin-bottom:7px}
+.fg input{width:100%;padding:12px 15px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;font-size:.93rem;font-family:var(--fb);color:var(--white);outline:none;transition:border-color var(--tr),box-shadow var(--tr),background var(--tr)}
+.fg input::placeholder{color:rgba(255,255,255,.18)}
+.fg input:focus{border-color:var(--accent);background:rgba(255,107,53,.05);box-shadow:0 0 0 3px rgba(255,107,53,.13)}
+.btn-login{width:100%;background:var(--accent);color:#fff;border:none;padding:13px;border-radius:10px;font-size:.95rem;font-weight:700;letter-spacing:.5px;box-shadow:0 4px 14px rgba(255,107,53,.35);transition:all var(--tr);margin-top:6px}
+.btn-login:hover{background:#ff8050;transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,107,53,.5)}
+.lerr{background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.35);color:#f87171;border-radius:8px;padding:9px 13px;font-size:.83rem;margin-top:12px;display:none;text-align:center}
+.lhint{margin-top:18px;text-align:center;font-size:.75rem;color:#444}.lhint strong{color:var(--accent)}
+
+/* ═══ PAGE WRAPPER ═══ */
+.pw{display:grid;grid-template-columns:220px 1fr 232px;max-width:1440px;margin:0 auto;padding:28px 20px;gap:22px;align-items:start}
+.pw.wide{grid-template-columns:1fr;max-width:1200px}
+main{min-width:0}
+.ptitle{font-family:var(--fh);font-size:2.1rem;font-weight:700;margin-bottom:26px;display:flex;align-items:center;gap:10px}
+.ptitle::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--accent),transparent);margin-left:6px}
+
+/* ═══ ASIDES ═══ */
+.ag{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;position:sticky;top:58px;max-height:calc(100vh - 82px);overflow:hidden}
+.ag h3,.ac h3{font-family:var(--fh);font-size:1rem;font-weight:600;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px}
+.ag h3{color:var(--accent)}.ac h3{color:var(--teal)}
+.ag h3::before{content:'●';animation:p2 2s ease-in-out infinite;display:inline-block}
+@keyframes p2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+.sb{height:calc(100vh - 180px);overflow:hidden}
+.st{animation:su 20s linear infinite}
+.st p{font-size:.81rem;color:#555;margin-bottom:13px;line-height:1.6;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.04)}
+.st p strong{color:var(--lgray);display:block;margin-bottom:2px;font-size:.83rem}
+@keyframes su{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+
+.ac{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 16px;position:sticky;top:58px}
+.cs-stat{text-align:center;margin-bottom:14px}
+.cs-n{font-size:2.3rem;font-weight:700;color:var(--accent);display:block;line-height:1}
+.cs-lbl{font-size:.73rem;color:var(--gray);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;display:block}
+.cs-price{text-align:center;font-size:1.3rem;font-weight:700;color:var(--white);background:rgba(255,107,53,.07);border:1px solid rgba(255,107,53,.18);border-radius:10px;padding:9px;margin-bottom:13px}
+.csl{font-size:.77rem;color:var(--gray);max-height:175px;overflow-y:auto;margin-bottom:13px}
+.csl li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center}
+.csl li span:last-child{color:var(--accent);font-weight:600;white-space:nowrap;margin-left:5px}
+.cempty{color:#333;text-align:center;padding:14px 0;font-size:.81rem}
+.btn-cosm{width:100%;background:var(--teal);color:#000;border:none;padding:11px;border-radius:9px;font-size:.86rem;font-weight:700;transition:all var(--tr)}
+.btn-cosm:hover{background:#00e0bb;box-shadow:0 4px 14px rgba(0,201,167,.4)}
+
+/* ═══ CATEGORY CARDS ═══ */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:6px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);position:relative}
+.cc:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,.65);border-color:rgba(255,107,53,.4)}
+.ciw{position:relative;overflow:hidden;height:195px}
+.ciw img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease}
+.cc:hover .ciw img{transform:scale(1.1);filter:brightness(1.1)}
+.ciw::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.82) 0%,transparent 50%)}
+.cbadge{position:absolute;top:11px;right:11px;z-index:2;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.7px}
+.cb{padding:18px 17px}
+.cb h2{font-family:var(--fh);font-size:1.25rem;font-weight:700;margin-bottom:6px}
+.cb p{font-size:.83rem;color:var(--gray);margin-bottom:15px;line-height:1.6}
+.btn-ex{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:8px 18px;border-radius:8px;font-size:.83rem;font-weight:600;transition:all var(--tr)}
+.btn-ex:hover{background:var(--accent);color:#fff;box-shadow:0 4px 13px rgba(255,107,53,.4)}
+
+/* ═══ PRODUCT GRID ═══ */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+
+.pc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);animation:ci .48s ease both;position:relative}
+.pc:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.6);border-color:rgba(255,107,53,.3)}
+.pc:nth-child(1){animation-delay:.04s}.pc:nth-child(2){animation-delay:.08s}.pc:nth-child(3){animation-delay:.12s}
+.pc:nth-child(4){animation-delay:.16s}.pc:nth-child(5){animation-delay:.20s}.pc:nth-child(6){animation-delay:.24s}
+@keyframes ci{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── image ── */
+.piw{position:relative;overflow:hidden;height:205px;background:#111}
+.piw img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .55s ease}
+.pc:hover .piw img{transform:scale(1.09);filter:brightness(1.07)}
+.piw::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,24,24,.7) 0%,transparent 45%);z-index:1}
+/* hover overlay */
+.piw::after{content:'VIEW';position:absolute;inset:0;background:rgba(255,107,53,.15);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:#fff;letter-spacing:3px;opacity:0;transition:opacity var(--tr);backdrop-filter:blur(2px);z-index:2}
+.pc:hover .piw::after{opacity:1}
+/* product tag */
+.ptag{position:absolute;top:9px;left:9px;z-index:3;background:rgba(13,13,13,.8);color:var(--gold);font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;padding:3px 9px;border-radius:999px;border:1px solid rgba(240,192,64,.22);backdrop-filter:blur(4px)}
+
+/* ── body ── */
+.pb{padding:15px 14px;flex:1;display:flex;flex-direction:column;gap:5px}
+.pb h3{font-family:var(--fh);font-size:1.02rem;font-weight:700;color:var(--white);line-height:1.3}
+.pp{font-size:1.15rem;font-weight:700;color:var(--accent)}.pp small{font-size:.7rem;font-weight:400;color:var(--gray);margin-left:3px}
+.pd{font-size:.8rem;color:#555;flex:1;line-height:1.55}
+.qr{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:6px 11px}
+.qr label{font-size:.76rem;color:var(--gray);font-weight:500}
+.qctrl{display:flex;align-items:center;gap:5px;margin-left:auto}
+.qbtn{width:26px;height:26px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--white);font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background var(--tr),border-color var(--tr)}
+.qbtn:hover{background:var(--accent);border-color:var(--accent)}
+.qinp{width:38px;text-align:center;background:transparent;border:none;color:var(--white);font-size:.9rem;font-weight:600;font-family:var(--fb);outline:none}
+.btn-add{background:linear-gradient(135deg,var(--accent) 0%,#ff7f50 100%);color:#fff;border:none;padding:11px;border-radius:10px;font-size:.86rem;font-weight:700;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:7px;transition:all var(--tr);box-shadow:0 4px 12px rgba(255,107,53,.22);position:relative;overflow:hidden}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,107,53,.42)}
+.btn-add:active{transform:translateY(0)}
+.btn-add.added{background:linear-gradient(135deg,var(--teal) 0%,#00e0bb 100%);box-shadow:0 4px 12px rgba(0,201,167,.28);animation:ap .28s ease}
+@keyframes ap{0%{transform:scale(1)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--bg2);border-top:1px solid var(--border);margin-top:56px;padding:38px 44px 30px}
+.fg3{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.fb-name{font-family:var(--fh);font-size:1.7rem;font-weight:700;margin-bottom:7px}.fb-name span{color:var(--accent)}
+.ftag{font-size:.83rem;color:#444;line-height:1.6}
+.fcol h4{font-size:.74rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--gray);margin-bottom:13px}
+.fcol li{display:flex;align-items:center;gap:9px;font-size:.85rem;color:var(--lgray);margin-bottom:8px}
+.fcol li .i{font-size:.95rem;width:20px;text-align:center}
+.fco{max-width:1440px;margin:24px auto 0;text-align:center}
+#cototal{font-size:.95rem;color:var(--teal);margin-bottom:13px;padding:10px 20px;background:rgba(0,201,167,.07);border-radius:8px;border:1px solid rgba(0,201,167,.18);display:none}
+.btn-co{background:var(--accent);color:#fff;border:none;padding:13px 50px;border-radius:10px;font-size:.97rem;font-weight:700;letter-spacing:.5px;box-shadow:0 4px 15px rgba(255,107,53,.33);transition:all var(--tr)}
+.btn-co:hover{background:#ff7f50;transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,107,53,.48)}
+.fcp{max-width:1440px;margin:18px auto 0;text-align:center;font-size:.75rem;color:#333}
+
+/* ═══ TOAST ═══ */
+#toast{position:fixed;bottom:26px;right:26px;background:var(--bg3);color:var(--white);border:1px solid var(--border);padding:12px 20px;border-radius:12px;font-size:.86rem;font-weight:500;box-shadow:0 12px 40px rgba(0,0,0,.55);z-index:9999;transform:translateY(90px);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s ease;display:flex;align-items:center;gap:9px;max-width:300px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast .ti{font-size:1.1rem}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1060px){.pw{grid-template-columns:190px 1fr 210px}}
+@media(max-width:860px){.pw{grid-template-columns:1fr}.ag,.ac{position:static}.cg{grid-template-columns:1fr 1fr}.hc{display:none}}
+@media(max-width:560px){.cg{grid-template-columns:1fr}.hi{padding:13px 18px}footer{padding:26px 18px}.fg3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hi">
+    <div class="logo" onclick="goTo('main')">
+      <div class="lic">🛍️</div>
+      <div class="lt">Shop<span>Zone</span></div>
+    </div>
+    <div class="hc"><h1 id="htitle">Welcome to <em>ShopZone</em></h1></div>
+    <div class="hr" id="hright" style="display:none">
+      <button class="cart-hbtn" onclick="showCartInfo()">🛒 Cart <span class="badge" id="hbadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav id="mnav" style="display:none">
+  <ul>
+    <li><a onclick="goTo('main')"  id="nh">🏠 Home</a></li>
+    <li><a onclick="goTo('elec')"  id="ne">💻 Electronics</a></li>
+    <li><a onclick="goTo('cloth')" id="nc">👗 Clothing</a></li>
+    <li><a onclick="goTo('books')" id="nb">📚 Books</a></li>
+    <li><a onclick="logout()" class="n-out">🚪 Logout</a></li>
+  </ul>
+</nav>
+
+<!-- ══ LOGIN ══ -->
+<div class="view active" id="view-login">
+  <div class="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+  <div class="glow"></div>
+  <div class="lcard" id="lcard">
+    <div class="l-top"><div class="l-ico">🛍️</div></div>
+    <h2>Sign In</h2>
+    <p class="sub">Access your ShopZone account</p>
+    <div class="fg"><label>Username</label><input type="text" id="lu" placeholder="admin" autocomplete="username"/></div>
+    <div class="fg"><label>Password</label><input type="password" id="lp" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="btn-login" onclick="doLogin()">Sign In →</button>
+    <div class="lerr" id="lerr"></div>
+    <p class="lhint">Demo: <strong>admin</strong> / <strong>admin123</strong></p>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="view" id="view-main">
+  <div class="pw wide">
+    <main>
+      <h2 class="ptitle">✦ Explore Categories</h2>
+      <div class="cg">
+        <div class="cc" onclick="goTo('elec')">
+          <div class="ciw">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700&q=85" alt="Electronics" loading="lazy"/>
+            <span class="cbadge">Electronics</span>
+          </div>
+          <div class="cb">
+            <h2>💻 Electronics</h2>
+            <p>Laptops, smartphones, headphones & gadgets from top brands.</p>
+            <button class="btn-ex">Explore →</button>
+          </div>
+        </div>
+        <div class="cc" onclick="goTo('cloth')">
+          <div class="ciw">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=700&q=85" alt="Clothing" loading="lazy"/>
+            <span class="cbadge">Clothing</span>
+          </div>
+          <div class="cb">
+            <h2>👗 Clothing</h2>
+            <p>Fashion-forward styles for every season and occasion.</p>
+            <button class="btn-ex">Explore →</button>
+          </div>
+        </div>
+        <div class="cc" onclick="goTo('books')">
+          <div class="ciw">
+            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700&q=85" alt="Books" loading="lazy"/>
+            <span class="cbadge">Books</span>
+          </div>
+          <div class="cb">
+            <h2>📚 Books</h2>
+            <p>Bestsellers, textbooks, guides — fuel your intellect.</p>
+            <button class="btn-ex">Explore →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ══ ELECTRONICS ══ -->
+<div class="view" id="view-elec">
+  <div class="pw">
+    <aside class="ag">
+      <h3>Shopping Guide</h3>
+      <div class="sb"><div class="st">
+        <p><strong>🔄 Return Policy</strong>Return any product within 14 days in original packaging.</p>
+        <p><strong>🚚 Delivery</strong>Standard 3–5 days. Express 1–2 days available.</p>
+        <p><strong>💳 Payment</strong>CIB, EDAHABIA, cash on delivery accepted.</p>
+        <p><strong>🛡️ Warranty</strong>1-year manufacturer warranty on all electronics.</p>
+        <p><strong>📞 Support</strong>Sun–Thu 8AM–6PM · support@shopzone.dz</p>
+        <p><strong>🔄 Return Policy</strong>Return any product within 14 days in original packaging.</p>
+        <p><strong>🚚 Delivery</strong>Standard 3–5 days. Express 1–2 days available.</p>
+        <p><strong>💳 Payment</strong>CIB, EDAHABIA, cash on delivery accepted.</p>
+        <p><strong>🛡️ Warranty</strong>1-year manufacturer warranty on all electronics.</p>
+        <p><strong>📞 Support</strong>Sun–Thu 8AM–6PM · support@shopzone.dz</p>
+      </div></div>
+    </aside>
+    <main>
+      <h2 class="ptitle">💻 Electronics</h2>
+      <div class="pg" id="pg-elec"></div>
+    </main>
+    <aside class="ac">
+      <h3>🛒 Your Cart</h3>
+      <div class="cs-stat"><span class="cs-n" id="n1">0</span><span class="cs-lbl">items</span></div>
+      <div class="cs-price" id="p1">0.00 DZD</div>
+      <ul class="csl" id="l1"><li class="cempty">Cart is empty</li></ul>
+      <button class="btn-cosm" onclick="checkout()">💳 Checkout Now</button>
+    </aside>
+  </div>
+</div>
+
+<!-- ══ CLOTHING ══ -->
+<div class="view" id="view-cloth">
+  <div class="pw">
+    <aside class="ag">
+      <h3>Shopping Guide</h3>
+      <div class="sb"><div class="st">
+        <p><strong>👗 Size Guide</strong>True EU/US sizing. Check chart per product page.</p>
+        <p><strong>🔄 Returns</strong>Return unworn items within 14 days with original tags.</p>
+        <p><strong>🧼 Care</strong>Machine wash cold. Do not tumble dry. Iron on low.</p>
+        <p><strong>🚚 Free Shipping</strong>Free delivery on orders over 5 000 DZD.</p>
+        <p><strong>💎 Quality</strong>Pre-shrunk, colour-tested fabrics on every item.</p>
+        <p><strong>👗 Size Guide</strong>True EU/US sizing. Check chart per product page.</p>
+        <p><strong>🔄 Returns</strong>Return unworn items within 14 days with original tags.</p>
+        <p><strong>🧼 Care</strong>Machine wash cold. Do not tumble dry. Iron on low.</p>
+        <p><strong>🚚 Free Shipping</strong>Free delivery on orders over 5 000 DZD.</p>
+        <p><strong>💎 Quality</strong>Pre-shrunk, colour-tested fabrics on every item.</p>
+      </div></div>
+    </aside>
+    <main>
+      <h2 class="ptitle">👗 Clothing</h2>
+      <div class="pg" id="pg-cloth"></div>
+    </main>
+    <aside class="ac">
+      <h3>🛒 Your Cart</h3>
+      <div class="cs-stat"><span class="cs-n" id="n2">0</span><span class="cs-lbl">items</span></div>
+      <div class="cs-price" id="p2">0.00 DZD</div>
+      <ul class="csl" id="l2"><li class="cempty">Cart is empty</li></ul>
+      <button class="btn-cosm" onclick="checkout()">💳 Checkout Now</button>
+    </aside>
+  </div>
+</div>
+
+<!-- ══ BOOKS ══ -->
+<div class="view" id="view-books">
+  <div class="pw">
+    <aside class="ag">
+      <h3>Shopping Guide</h3>
+      <div class="sb"><div class="st">
+        <p><strong>📦 Packaging</strong>Shipped in rigid cardboard to prevent damage.</p>
+        <p><strong>🔄 Returns</strong>Return within 7 days if damaged or wrong item.</p>
+        <p><strong>📖 Format</strong>Physical books only. E-books launching soon.</p>
+        <p><strong>🎁 Gift Wrap</strong>Free gift wrapping and message at checkout.</p>
+        <p><strong>🚚 Delivery</strong>National 3–6 days · Algiers & Boumerdes 1–2 days.</p>
+        <p><strong>📦 Packaging</strong>Shipped in rigid cardboard to prevent damage.</p>
+        <p><strong>🔄 Returns</strong>Return within 7 days if damaged or wrong item.</p>
+        <p><strong>📖 Format</strong>Physical books only. E-books launching soon.</p>
+        <p><strong>🎁 Gift Wrap</strong>Free gift wrapping and message at checkout.</p>
+        <p><strong>🚚 Delivery</strong>National 3–6 days · Algiers & Boumerdes 1–2 days.</p>
+      </div></div>
+    </aside>
+    <main>
+      <h2 class="ptitle">📚 Books</h2>
+      <div class="pg" id="pg-books"></div>
+    </main>
+    <aside class="ac">
+      <h3>🛒 Your Cart</h3>
+      <div class="cs-stat"><span class="cs-n" id="n3">0</span><span class="cs-lbl">items</span></div>
+      <div class="cs-price" id="p3">0.00 DZD</div>
+      <ul class="csl" id="l3"><li class="cempty">Cart is empty</li></ul>
+      <button class="btn-cosm" onclick="checkout()">💳 Checkout Now</button>
+    </aside>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg3">
+    <div>
+      <div class="fb-name">Shop<span>Zone</span></div>
+      <p class="ftag">Algeria's premier online store.<br/>Quality products, fast delivery.</p>
+    </div>
+    <div class="fcol">
+      <h4>Project Team</h4>
+      <ul>
+        <li><span class="i">👤</span>HASSAK ZAKARIA</li>
+        <li><span class="i">📧</span>hassakzako@gmail.com</li>
+        <li><span class="i">🆔</span>Group G11 · Section S1</li>
+        <li><span class="i">🏫</span>WAD Homework — L2 Info</li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><span class="i">💻</span><a onclick="goTo('elec')" style="cursor:pointer">Electronics</a></li>
+        <li><span class="i">👗</span><a onclick="goTo('cloth')" style="cursor:pointer">Clothing</a></li>
+        <li><span class="i">📚</span><a onclick="goTo('books')" style="cursor:pointer">Books</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fco">
+    <div id="cototal"></div>
+    <button class="btn-co" onclick="checkout()">💳 Place Order</button>
+  </div>
+  <p class="fcp">© 2025 ShopZone · HASSAK ZAKARIA · hassakzako@gmail.com · G11/S1</p>
+</footer>
+
+<div id="toast"><span class="ti">✨</span><span id="tmsg"></span></div>
+
+<script>
+/* ── PRODUCTS DATA with targeted real images ── */
+const D={
+  elec:[
+    {id:'e1',name:'MacBook Pro 14"',       price:189000,tag:'Apple',
+     desc:'M3 chip · 16GB RAM · 512GB SSD · Liquid Retina XDR',
+     img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=85'},
+    {id:'e2',name:'Samsung Galaxy S24',    price:95000, tag:'Samsung',
+     desc:'6.2" Dynamic AMOLED · 256GB · 50MP AI Camera',
+     img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&q=85'},
+    {id:'e3',name:'Sony WH-1000XM5',       price:32000, tag:'Sony',
+     desc:'Active noise cancellation · 30h battery · Hi-Res Audio',
+     img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=85'},
+    {id:'e4',name:'iPad Air M2',           price:78000, tag:'Apple',
+     desc:'11" Liquid Retina · Wi-Fi 6E · Apple Pencil Pro support',
+     img:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=85'},
+    {id:'e5',name:'Galaxy Watch 6',        price:24500, tag:'Samsung',
+     desc:'Advanced health tracking · GPS · Sapphire crystal glass',
+     img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=85'},
+    {id:'e6',name:'Keychron K2 Keyboard',  price:12000, tag:'Keychron',
+     desc:'Wireless mechanical · RGB backlight · Mac & Windows',
+     img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=85'},
+  ],
+  cloth:[
+    {id:'c1',name:'Classic White T-Shirt', price:2500,  tag:'Cotton',
+     desc:'100% organic cotton · Relaxed fit · All sizes S–XXL',
+     img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=85'},
+    {id:'c2',name:'Slim Fit Jeans',        price:6800,  tag:'Denim',
+     desc:'Premium stretch denim · Slim cut · Blue, Black, Grey',
+     img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=85'},
+    {id:'c3',name:'Winter Jacket',         price:14200, tag:'Winter',
+     desc:'Waterproof outer shell · Warm fleece lining · Unisex',
+     img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=85'},
+    {id:'c4',name:'Floral Summer Dress',   price:5400,  tag:'Summer',
+     desc:'Lightweight chiffon · Vibrant floral print · Breezy fit',
+     img:'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=85'},
+    {id:'c5',name:'Running Sneakers',      price:9000,  tag:'Sport',
+     desc:'Breathable mesh upper · Cushioned sole · Unisex sizing',
+     img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=85'},
+    {id:'c6',name:'Cozy Hoodie',           price:4300,  tag:'Casual',
+     desc:'Soft French terry · Kangaroo pocket · 6 colour options',
+     img:'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=85'},
+  ],
+  books:[
+    {id:'b1',name:'Clean Code',                 price:1800, tag:'Dev',
+     desc:'Robert C. Martin · Agile software craftsmanship handbook',
+     img:'https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=600&q=85'},
+    {id:'b2',name:'The Alchemist',              price:950,  tag:'Novel',
+     desc:'Paulo Coelho · 65M+ copies sold · Timeless bestseller',
+     img:'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&q=85'},
+    {id:'b3',name:'Intro to Algorithms (CLRS)', price:3500, tag:'Academic',
+     desc:'Cormen et al. · The definitive Computer Science textbook',
+     img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&q=85'},
+    {id:'b4',name:'Atomic Habits',              price:1200, tag:'Self-help',
+     desc:'James Clear · #1 NYT Bestseller · Build lasting habits',
+     img:'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=85'},
+    {id:'b5',name:'JavaScript: The Good Parts', price:1550, tag:'Dev',
+     desc:'Douglas Crockford · Master elegant JavaScript patterns',
+     img:'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600&q=85'},
+    {id:'b6',name:'1984 — George Orwell',       price:780,  tag:'Classic',
+     desc:'Dystopian masterpiece · A must-read for every era',
+     img:'https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=600&q=85'},
+  ]
+};
+
+/* ── CART ── */
+const K='sz2';
+const gc=()=>JSON.parse(localStorage.getItem(K)||'[]');
+const sc=c=>localStorage.setItem(K,JSON.stringify(c));
+const ni=()=>gc().reduce((s,i)=>s+i.qty,0);
+const tp=()=>gc().reduce((s,i)=>s+i.price*i.qty,0);
+
+function add(id,name,price,qty){
+  const c=gc(),e=c.find(i=>i.id===id);
+  if(e)e.qty+=qty; else c.push({id,name,price,qty});
+  sc(c);ui();
+  toast(`🛍️ "${name}" added to cart!`);
+  document.querySelectorAll('.badge').forEach(b=>{b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')});
+}
+
+function ui(){
+  const n=ni(),p=tp().toFixed(2)+' DZD';
+  document.querySelectorAll('.badge').forEach(b=>b.textContent=n);
+  [1,2,3].forEach(x=>{
+    const en=document.getElementById('n'+x),ep=document.getElementById('p'+x),el=document.getElementById('l'+x);
+    if(en)en.textContent=n;
+    if(ep)ep.textContent=p;
+    if(el){
+      const c=gc();
+      el.innerHTML=c.length?c.map(i=>`<li><span>${i.name} ×${i.qty}</span><span>${(i.price*i.qty).toFixed(2)} DZD</span></li>`).join(''):'<li class="cempty">Cart is empty</li>';
+    }
+  });
+}
+
+function checkout(){
+  const c=gc();
+  if(!c.length){toast('⚠️ Your cart is empty!');return;}
+  const t=tp();
+  const el=document.getElementById('cototal');
+  el.style.display='block';
+  el.textContent=`✅ Order Total: ${t.toFixed(2)} DZD — Thank you, HASSAK ZAKARIA!`;
+  toast('✅ Order placed! Thank you!');
+  sc([]);ui();
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function showCartInfo(){toast(`🛒 ${ni()} items · ${tp().toFixed(2)} DZD`)}
+
+/* ── AUTH ── */
+const AC=[{u:'admin',p:'admin123'},{u:'student',p:'pass2025'},{u:'hassak',p:'1234'}];
+function doLogin(){
+  const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value;
+  const err=document.getElementById('lerr');
+  if(AC.find(a=>a.u===u&&a.p===p)){
+    sessionStorage.setItem('sz_u',u);goTo('main');
+  } else {
+    err.textContent='❌ Wrong credentials. Try admin / admin123';
+    err.style.display='block';
+    const b=document.getElementById('lcard');
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+  }
+}
+function logout(){sessionStorage.removeItem('sz_u');goTo('login')}
+
+/* ── NAVIGATION ── */
+const VM={login:'view-login',main:'view-main',elec:'view-elec',cloth:'view-cloth',books:'view-books'};
+const NM={main:'nh',elec:'ne',cloth:'nc',books:'nb'};
+const TM={login:'Welcome to <em>ShopZone</em>',main:'<em>ShopZone</em> — Catalog',elec:'<em>Electronics</em>',cloth:'<em>Clothing</em> Collection',books:'<em>Books</em> & Knowledge'};
+
+function goTo(pg){
+  if(pg!=='login'&&!sessionStorage.getItem('sz_u'))pg='login';
+  Object.values(VM).forEach(v=>{const e=document.getElementById(v);if(e)e.classList.remove('active')});
+  const el=document.getElementById(VM[pg]);if(el)el.classList.add('active');
+  document.getElementById('htitle').innerHTML=TM[pg]||TM.main;
+  const isL=pg==='login';
+  document.getElementById('mnav').style.display=isL?'none':'block';
+  document.getElementById('hright').style.display=isL?'none':'flex';
+  Object.values(NM).forEach(id=>{const e=document.getElementById(id);if(e)e.classList.remove('active')});
+  if(NM[pg]){const e=document.getElementById(NM[pg]);if(e)e.classList.add('active')}
+  if(!isL&&pg!=='main')render(pg);
+  window.scrollTo(0,0);ui();
+}
+
+/* ── RENDER ── */
+function render(cat){
+  const el=document.getElementById('pg-'+cat);
+  if(!el||el.dataset.ok)return;
+  el.innerHTML=D[cat].map(p=>`
+    <article class="pc">
+      <div class="piw">
+        <span class="ptag">${p.tag}</span>
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      </div>
+      <div class="pb">
+        <h3>${p.name}</h3>
+        <div class="pp">${p.price.toLocaleString()} <small>DZD</small></div>
+        <p class="pd">${p.desc}</p>
+        <div class="qr">
+          <label>Qty</label>
+          <div class="qctrl">
+            <button class="qbtn" onclick="adj('q${p.id}',-1)">−</button>
+            <input type="number" id="q${p.id}" class="qinp" value="1" min="1" max="99"/>
+            <button class="qbtn" onclick="adj('q${p.id}',1)">+</button>
+          </div>
+        </div>
+        <button class="btn-add" onclick="ha(this,'${p.id}','${p.name.replace(/'/g,"\\'")}',${p.price})">
+          🛒 Add to Cart
+        </button>
+      </div>
+    </article>`).join('');
+  el.dataset.ok='1';
+}
+
+function adj(id,d){const e=document.getElementById(id);if(e)e.value=Math.max(1,(parseInt(e.value)||1)+d)}
+
+function ha(btn,id,name,price){
+  const c=btn.closest('.pc'),qty=parseInt(c.querySelector('.qinp').value)||1;
+  add(id,name,price,qty);
+  btn.classList.add('added');btn.innerHTML='✓ Added!';
+  setTimeout(()=>{btn.classList.remove('added');btn.innerHTML='🛒 Add to Cart'},1600);
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  ui();
+  sessionStorage.getItem('sz_u')?goTo('main'):goTo('login');
+});
+</script>
+</body>
+</html>
